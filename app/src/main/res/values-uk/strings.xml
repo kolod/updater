@@ -30,6 +30,7 @@
     <string name="retry">Повторити</string>
     <string name="install">Встановити</string>
     <string name="update">Оновити</string>
+    <string name="launch">Запустити</string>
     <string name="update_all">Оновити все</string>
     <string name="state_queued">У черзі</string>
     <string name="download_progress">Завантаження: %1$s з %2$s</string>
