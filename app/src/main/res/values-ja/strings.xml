@@ -27,6 +27,7 @@
     <string name="retry">再試行</string>
     <string name="install">インストール</string>
     <string name="update">アップデート</string>
+    <string name="launch">起動</string>
     <string name="update_all">すべてアップデート</string>
     <string name="state_queued">待機中</string>
     <string name="download_progress">ダウンロード中: %1$s / %2$s</string>

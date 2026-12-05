@@ -29,6 +29,7 @@
     <string name="retry">Réessayer</string>
     <string name="install">Installer</string>
     <string name="update">Mettre à jour</string>
+    <string name="launch">Ouvrir</string>
     <string name="update_all">Tout mettre à jour</string>
     <string name="state_queued">En attente</string>
     <string name="download_progress">Téléchargement : %1$s sur %2$s</string>

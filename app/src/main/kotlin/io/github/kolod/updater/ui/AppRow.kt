@@ -1,5 +1,6 @@
 package io.github.kolod.updater.ui
 
+import android.content.Intent
 import android.text.format.Formatter
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -14,6 +15,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -89,10 +91,14 @@ private fun AttemptSection(row: AppState, onInstall: () -> Unit, onCancelInstall
             }
             if (label != null) {
                 Button(onClick = onInstall, modifier = Modifier.fillMaxWidth()) { Text(stringResource(label)) }
+            } else if (row.installed != null && row.status is UpdateStatus.UpToDate) {
+                LaunchButton(row.app.packageName)
             }
         }
-        InstallAttempt.Installed ->
+        InstallAttempt.Installed -> {
             Text(stringResource(R.string.state_installed), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+            LaunchButton(row.app.packageName)
+        }
         InstallAttempt.Queued -> BusyLine(stringResource(R.string.state_queued), onCancelInstall)
         InstallAttempt.Verifying -> BusyLine(stringResource(R.string.state_verifying), null)
         InstallAttempt.AwaitingConfirmation -> BusyLine(stringResource(R.string.state_awaiting_confirmation), onCancelInstall)
@@ -114,6 +120,16 @@ private fun AttemptSection(row: AppState, onInstall: () -> Unit, onCancelInstall
             TextButton(onClick = onCancelInstall) { Text(stringResource(R.string.cancel)) }
         }
     }
+}
+
+@Composable
+private fun LaunchButton(packageName: String) {
+    val context = LocalContext.current
+    val intent = remember(packageName) { context.packageManager.getLaunchIntentForPackage(packageName) } ?: return
+    Button(
+        onClick = { context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) },
+        modifier = Modifier.fillMaxWidth(),
+    ) { Text(stringResource(R.string.launch)) }
 }
 
 @Composable

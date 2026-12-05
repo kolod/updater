@@ -28,6 +28,7 @@
     <string name="retry">Retry</string>
     <string name="install">Install</string>
     <string name="update">Update</string>
+    <string name="launch">Launch</string>
     <string name="update_all">Update all</string>
     <string name="state_queued">Waiting in queue</string>
     <string name="download_progress">Downloading: %1$s of %2$s</string>
