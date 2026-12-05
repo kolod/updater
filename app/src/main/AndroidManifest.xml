@@ -14,6 +14,7 @@
         <package android:name="io.github.kolod.whiskergrid" />
         <package android:name="io.github.kolod.hentaireader" />
         <package android:name="io.github.kolod.circuitopedia" />
+        <package android:name="io.github.kolod.dcimorganizer" />
     </queries>
 
     <application

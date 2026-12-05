@@ -263,7 +263,7 @@ class UpdaterViewModelInstallTest {
         assertEquals(InstallAttempt.Installed, vm.row("hentaireader").attempt)
         assertEquals(InstallAttempt.Failed(FailureReason.Offline), vm.row("circuitopedia").attempt)
         assertEquals(InstallAttempt.Installed, vm.row("updater").attempt)
-        assertEquals(listOf("ghostbms", "whiskergrid", "hentaireader", "circuitopedia", "updater"), downloader.calls)
+        assertEquals(Catalog.apps.map { it.id }, downloader.calls)
     }
 
     @Test
@@ -319,6 +319,6 @@ class UpdaterViewModelInstallTest {
         vm.updateAll()
         advanceUntilIdle()
         assertFalse("hentaireader" in downloader.calls)
-        assertEquals(listOf("ghostbms", "whiskergrid", "circuitopedia", "updater"), downloader.calls)
+        assertEquals(Catalog.apps.map { it.id } - "hentaireader", downloader.calls)
     }
 }

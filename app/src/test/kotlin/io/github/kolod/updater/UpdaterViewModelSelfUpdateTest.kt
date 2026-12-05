@@ -92,7 +92,7 @@ class UpdaterViewModelSelfUpdateTest {
         vm.updateAll()
         advanceUntilIdle()
         assertEquals("updater", downloader.calls.last())
-        assertEquals(5, downloader.calls.size)
+        assertEquals(Catalog.apps.size, downloader.calls.size)
     }
 
     @Test

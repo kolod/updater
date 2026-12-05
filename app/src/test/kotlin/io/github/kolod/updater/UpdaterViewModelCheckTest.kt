@@ -75,8 +75,11 @@ class UpdaterViewModelCheckTest {
         assertNull(vm.state.value.lastCheckedAt)
     }
 
+    // Every catalog app except the optional ones, which are skipped while not installed.
+    private val mandatoryApps = Catalog.apps.count { !it.optional }
+
     @Test
-    fun checkResolvesAllFiveRows() = runTest(dispatcher) {
+    fun checkResolvesAllRowsOfInstalledAndMandatoryApps() = runTest(dispatcher) {
         allSucceedWith("2.0.0")
         reader.installed["whiskergrid"] = installedOf(Catalog.byId("whiskergrid"), "1.0.0")
         reader.installed["circuitopedia"] = installedOf(Catalog.byId("circuitopedia"), "2.0.0")
@@ -87,7 +90,7 @@ class UpdaterViewModelCheckTest {
         assertTrue(vm.row("whiskergrid").status is UpdateStatus.UpdateAvailable)
         assertTrue(vm.row("circuitopedia").status is UpdateStatus.UpToDate)
         assertTrue(vm.row("ghostbms").status is UpdateStatus.NotInstalled)
-        assertEquals(4, vm.state.value.visibleApps.count { it.status != null })
+        assertEquals(mandatoryApps, vm.state.value.visibleApps.count { it.status != null })
         assertTrue(vm.state.value.visibleApps.all { it.freshness == Freshness.Fresh })
         assertEquals("2.0.0", vm.row("whiskergrid").latestKnown)
         assertEquals(1, vm.state.value.updatesAvailable)
@@ -103,7 +106,7 @@ class UpdaterViewModelCheckTest {
         val vm = viewModel()
         vm.check()
         runCurrent()
-        assertEquals("all four requests are in flight before any finishes", 4, source.calls.size)
+        assertEquals("every request is in flight before any finishes", mandatoryApps, source.calls.size)
         assertTrue(vm.state.value.isChecking)
         gate.complete(Unit)
         advanceUntilIdle()
@@ -149,7 +152,7 @@ class UpdaterViewModelCheckTest {
         runCurrent()
         vm.check()
         runCurrent()
-        assertEquals(4, source.calls.size)
+        assertEquals(mandatoryApps, source.calls.size)
     }
 
     @Test
