@@ -73,14 +73,14 @@ class HttpApkDownloader(private val files: DownloadFiles) : ApkDownloader {
     /** Reads the separate checksum file when the catalog expects one and the release has it. */
     private fun fetchChecksum(app: ManagedApp, release: Release, active: Boolean): Checksum {
         val asset = release.checksumAsset ?: return Checksum.Value(null)
-        val name = app.checksumAssetName ?: return Checksum.Value(null)
+        if (app.checksumAssetName == null) return Checksum.Value(null)
         if (!active || !NetworkPolicy.isAllowed(asset.downloadUrl, app)) return Checksum.Failed(FailureReason.BadResponse)
         val connection = Http.open(asset.downloadUrl, "application/octet-stream", 20_000)
         try {
             val code = connection.responseCode
             val body = if (code in 200..299) connection.inputStream.bufferedReader().use { it.readText() } else ""
             return when (val outcome = ResponseMapper.mapResponse(code, Http.headersOf(connection), body)) {
-                is ApiOutcome.Ok -> ChecksumFile.parse(outcome.body, name)
+                is ApiOutcome.Ok -> ChecksumFile.parseFor(app, outcome.body)
                     ?.let { Checksum.Value(it) }
                     ?: Checksum.Failed(FailureReason.BadResponse)
                 ApiOutcome.NotFound -> Checksum.Failed(FailureReason.BadResponse)

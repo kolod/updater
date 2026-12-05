@@ -6,6 +6,12 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-05
+
+### Fixed
+
+- Installing an app whose release publishes a checksum file (Updater itself, Hentai Reader) failed with "Unexpected response from GitHub". The checksum file lists the APK, but the app looked for the checksum file's own name. Note: Updater 0.1.0 and 0.2.0 contain this bug and cannot update themselves; install 0.2.1 once by hand.
+
 ## [0.2.0] - 2026-12-05
 
 ### Added

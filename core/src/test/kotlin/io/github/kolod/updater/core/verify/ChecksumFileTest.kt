@@ -1,5 +1,6 @@
 package io.github.kolod.updater.core.verify
 
+import io.github.kolod.updater.core.catalog.Catalog
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -53,5 +54,29 @@ class ChecksumFileTest {
         assertTrue(Sha256.allMatch(hex, listOf(hex, hex)))
         assertFalse(Sha256.allMatch(hex, listOf(hex, "b".repeat(64))))
         assertFalse(Sha256.allMatch(hex, listOf("b".repeat(64))))
+    }
+
+    // The checksum file lists the APK (`sha256sum updater.apk > updater.apk.sha256`), not itself.
+    // Looking for the checksum asset's own name made every self-update fail with "unexpected response".
+
+    @Test
+    fun parseForLooksForTheApkNameNotTheChecksumAssetName() {
+        val updater = Catalog.byId("updater")
+        val real = "1d59184cf511e796c05deedbb67418b2864344fc99cff3b4ca2e758c1678155d  updater.apk\n" // v0.2.0 asset
+        assertEquals("1d59184cf511e796c05deedbb67418b2864344fc99cff3b4ca2e758c1678155d", ChecksumFile.parseFor(updater, real))
+        assertNull(ChecksumFile.parse(real, updater.checksumAssetName!!))
+    }
+
+    @Test
+    fun parseForWorksForEveryAppThatPublishesAChecksumFile() {
+        Catalog.apps.filter { it.checksumAssetName != null }.forEach {
+            assertEquals(it.id, hex, ChecksumFile.parseFor(it, "$hex  ${it.apkAssetName}\n"))
+            assertEquals(it.id, hex, ChecksumFile.parseFor(it, "$hex *${it.apkAssetName}"))
+        }
+    }
+
+    @Test
+    fun parseForRejectsALineForAnotherFile() {
+        assertNull(ChecksumFile.parseFor(Catalog.byId("updater"), "$hex  other.apk"))
     }
 }
