@@ -6,6 +6,12 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-05
+
+### Added
+
+- A Launch button on the card of an installed app that is up to date, and right after it is installed or updated.
+
 ## [0.2.1] - 2026-12-05
 
 ### Fixed
