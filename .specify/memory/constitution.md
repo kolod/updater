@@ -46,6 +46,7 @@ managed apps are:
 | Whisker Grid | `kolod/whiskergrid` | `io.github.kolod.whiskergrid` | `vX.Y.Z` | `whisker-grid.apk` |
 | Hentai Reader | `kolod/hentai-reader` | `io.github.kolod.hentaireader` | `android-vX.Y.Z` (monorepo; Windows tags `windows-v*` MUST be ignored) | `hentai-reader.apk` (+ `.sha256`) |
 | Circuitopedia | `kolod/circuitopedia` | `io.github.kolod.circuitopedia` | `vX.Y.Z` | `circuitopedia.apk` |
+| DCIM Organizer | `kolod/dcim-organizer` | `io.github.kolod.dcimorganizer` | `vX.Y.Z` | `dcim-organizer.apk` |
 | Updater (itself) | `kolod/updater` | `io.github.kolod.updater` | `vX.Y.Z` | `updater.apk` |
 
 ## Core Principles

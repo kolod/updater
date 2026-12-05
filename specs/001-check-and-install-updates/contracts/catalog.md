@@ -9,6 +9,7 @@ source (Principle IV, FR-020). Schema: see `ManagedApp` in [../data-model.md](..
 | `whiskergrid` | Whisker Grid | `io.github.kolod.whiskergrid` | `kolod/whiskergrid` | `v` | `whisker-grid.apk` | – | no | no |
 | `hentaireader` | Hentai Reader | `io.github.kolod.hentaireader` | `kolod/hentai-reader` | `android-v` | `hentai-reader.apk` | `hentai-reader.apk.sha256` | no | **yes** |
 | `circuitopedia` | Circuitopedia | `io.github.kolod.circuitopedia` | `kolod/circuitopedia` | `v` | `circuitopedia.apk` | – | no | no |
+| `dcimorganizer` | DCIM Organizer | `io.github.kolod.dcimorganizer` | `kolod/dcim-organizer` | `v` | `dcim-organizer.apk` | – | no | no |
 | `updater` | Updater | `io.github.kolod.updater` | `kolod/updater` | `v` | `updater.apk` | `updater.apk.sha256` | yes | no |
 
 Display order in the UI: as listed, updater last. An **optional** app (Hentai Reader, spec FR-021) is

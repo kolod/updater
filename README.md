@@ -4,7 +4,8 @@ Free, ad-free, open-source Android app that checks GitHub Releases for new versi
 [Ghost BMS (unofficial)](https://github.com/kolod/ghost-bms-unofficial),
 [Whisker Grid](https://github.com/kolod/whiskergrid),
 [Hentai Reader](https://github.com/kolod/hentai-reader),
-[Circuitopedia](https://github.com/kolod/circuitopedia) and itself, and installs them.
+[Circuitopedia](https://github.com/kolod/circuitopedia),
+[DCIM Organizer](https://github.com/kolod/dcim-organizer) and itself, and installs them.
 
 ## What it does
 

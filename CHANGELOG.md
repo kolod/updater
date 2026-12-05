@@ -6,6 +6,10 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- DCIM Organizer is in the catalog: it can be installed and updated like the other managed apps.
+
 ## [0.1.0] - 2026-11-22
 
 ### Added

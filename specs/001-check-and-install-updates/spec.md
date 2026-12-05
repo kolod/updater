@@ -122,7 +122,7 @@ When a check or installation fails, the user sees which app failed and why (no c
 
 ### Functional Requirements
 
-- **FR-001**: The system MUST manage a fixed catalog of apps: Ghost BMS (unofficial), Whisker Grid, Hentai Reader, Circuitopedia and the updater itself, each with its source repository, package identity, release naming rule and installable file name. Hentai Reader is marked optional (see FR-021).
+- **FR-001**: The system MUST manage a fixed catalog of apps: Ghost BMS (unofficial), Whisker Grid, Hentai Reader, Circuitopedia, DCIM Organizer and the updater itself, each with its source repository, package identity, release naming rule and installable file name. Hentai Reader is marked optional (see FR-021).
 - **FR-002**: The system MUST run an update check automatically when the user manually opens the app, and when the user presses a "Check for updates" button; it MUST NOT check, download or notify at any other time, including on a schedule, at device start or in the background.
 - **FR-003**: For each listed catalog app, the system MUST show the installed version (or "not installed"), the latest available version, and one of the statuses: up to date, update available, not installed, check failed, no release available. The status "not installed" applies only to apps that are not optional.
 - **FR-004**: The system MUST determine the latest version only from the owner's published releases, ignoring drafts, pre-releases and releases that do not match the app's release naming rule.
@@ -169,7 +169,7 @@ When a check or installation fails, the user sees which app failed and why (no c
 ## Assumptions
 
 - The user is the owner of the managed apps and installs them from GitHub Releases; all managed apps are signed with the same key across versions, so system updates work.
-- Release naming follows what the repositories use today: plain version tags for Ghost BMS, Whisker Grid and Circuitopedia; an Android-specific tag prefix for Hentai Reader (whose repository also holds Windows releases); a fixed installable file name per app. Only Hentai Reader currently publishes a separate checksum file; where none is published, verification relies on package identity, version checks and the system's signature check.
+- Release naming follows what the repositories use today: plain version tags for Ghost BMS, Whisker Grid, Circuitopedia and DCIM Organizer; an Android-specific tag prefix for Hentai Reader (whose repository also holds Windows releases); a fixed installable file name per app. Only Hentai Reader currently publishes a separate checksum file; where none is published, verification relies on package identity, version checks and the system's signature check.
 - Where the release source reports a checksum for an installable file, that checksum is treated as a published checksum.
 - The updater's own release is published in its own repository with an installable file named `updater.apk`, using plain version tags.
 - Checking happens at manual launch (cold start or coming to the foreground from a manual launch) and on the button; it does not repeat when the user merely returns to an already-open updater.

@@ -10,9 +10,9 @@ class CatalogTest {
     private val packagePattern = Regex("[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+")
 
     @Test
-    fun containsTheFiveExpectedApps() {
+    fun containsTheSixExpectedApps() {
         assertEquals(
-            listOf("ghostbms", "whiskergrid", "hentaireader", "circuitopedia", "updater"),
+            listOf("ghostbms", "whiskergrid", "hentaireader", "circuitopedia", "dcimorganizer", "updater"),
             Catalog.apps.map { it.id },
         )
     }
@@ -39,6 +39,13 @@ class CatalogTest {
         assertEquals("io.github.kolod.circuitopedia", c.packageName)
         assertEquals("circuitopedia.apk", c.apkAssetName)
         assertNull(c.checksumAssetName)
+
+        val d = Catalog.byId("dcimorganizer")
+        assertEquals("io.github.kolod.dcimorganizer", d.packageName)
+        assertEquals("kolod/dcim-organizer", "${d.repoOwner}/${d.repoName}")
+        assertEquals("v", d.tagPrefix)
+        assertEquals("dcim-organizer.apk", d.apkAssetName)
+        assertNull(d.checksumAssetName)
 
         val u = Catalog.byId("updater")
         assertEquals("io.github.kolod.updater", u.packageName)

@@ -43,6 +43,15 @@ object Catalog {
             apkAssetName = "circuitopedia.apk",
         ),
         ManagedApp(
+            id = "dcimorganizer",
+            displayName = "DCIM Organizer",
+            packageName = "io.github.kolod.dcimorganizer",
+            repoOwner = "kolod",
+            repoName = "dcim-organizer",
+            tagPrefix = "v",
+            apkAssetName = "dcim-organizer.apk",
+        ),
+        ManagedApp(
             id = "updater",
             displayName = "Updater",
             packageName = "io.github.kolod.updater",
