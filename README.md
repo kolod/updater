@@ -5,7 +5,8 @@ Free, ad-free, open-source Android app that checks GitHub Releases for new versi
 [Whisker Grid](https://github.com/kolod/whiskergrid),
 [Hentai Reader](https://github.com/kolod/hentai-reader),
 [Circuitopedia](https://github.com/kolod/circuitopedia),
-[DCIM Organizer](https://github.com/kolod/dcim-organizer) and itself, and installs them.
+[DCIM Organizer](https://github.com/kolod/dcim-organizer),
+[Bridges ZP](https://github.com/kolod/bridges-zp) and itself, and installs them.
 
 ## What it does
 

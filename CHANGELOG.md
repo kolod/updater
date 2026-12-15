@@ -6,6 +6,10 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Bridges ZP is in the catalog: it can be installed and updated like the other managed apps.
+
 ## [0.3.0] - 2026-12-05
 
 ### Added

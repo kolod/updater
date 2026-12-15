@@ -52,6 +52,15 @@ object Catalog {
             apkAssetName = "dcim-organizer.apk",
         ),
         ManagedApp(
+            id = "bridgeszp",
+            displayName = "Bridges ZP",
+            packageName = "io.github.kolod.bridgeszp",
+            repoOwner = "kolod",
+            repoName = "bridges-zp",
+            tagPrefix = "v",
+            apkAssetName = "bridges-zp.apk",
+        ),
+        ManagedApp(
             id = "updater",
             displayName = "Updater",
             packageName = "io.github.kolod.updater",
